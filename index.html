@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Content-Security-Policy" content="script-src 'self'; style-src 'self' 'unsafe-inline';">
+    <title>GlassNotes</title>
+    <link href="./src/css/output.css" rel="stylesheet">
+</head>
+<body class="bg-transparent overflow-hidden h-screen w-screen select-none text-slate-200">
+
+    <div id="app-container" class="h-full w-full rounded-2xl bg-slate-800/80 backdrop-blur-2xl border border-white/10 flex flex-col">
+        
+        <header id="title-bar" class="w-full h-10 flex items-center justify-between px-4 flex-shrink-0">
+            <span class="font-semibold text-slate-300">GlassNotes</span>
+            <button id="pin-button" class="text-slate-400 hover:text-blue-400 transition-colors" title="Fijar ventana"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg></button>
+        </header>
+
+        <main class="flex flex-grow overflow-hidden relative">
+            <aside id="sidebar" class="w-48 p-4 flex-shrink-0 flex flex-col border-r border-slate-700/50 transition-all duration-300">
+                <nav class="flex flex-col gap-2">
+                    <a href="#" id="nav-notes" class="nav-item flex items-center gap-3 p-2 rounded-lg"><svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path d="M9 2a1 1 0 000 2h2a1 1 0 100-2H9z"></path><path fill-rule="evenodd" d="M4 5a2 2 0 012-2 3 3 0 003 3h2a3 3 0 003-3 2 2 0 012 2v11a2 2 0 01-2 2H6a2 2 0 01-2-2V5zm3 4a1 1 0 000 2h.01a1 1 0 100-2H7zm3 0a1 1 0 000 2h3a1 1 0 100-2h-3z" clip-rule="evenodd"></path></svg><span class="sidebar-text">Notas</span></a>
+                    <a href="#" id="nav-collections" class="nav-item flex items-center gap-3 p-2 rounded-lg hover:bg-slate-700/50"><svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path d="M2 4a2 2 0 012-2h5a2 2 0 012 2v2a2 2 0 01-2 2H4a2 2 0 01-2-2V4zM14 4a2 2 0 00-2-2h-1a2 2 0 00-2 2v2a2 2 0 002 2h1a2 2 0 002-2V4zM2 14a2 2 0 012-2h5a2 2 0 012 2v2a2 2 0 01-2 2H4a2 2 0 01-2-2v-2zM14 14a2 2 0 00-2-2h-1a2 2 0 00-2 2v2a2 2 0 002 2h1a2 2 0 002-2v-2z"></path></svg><span class="sidebar-text">Collections</span></a>
+                    <a href="#" id="nav-new-note" class="nav-item flex items-center gap-3 p-2 rounded-lg hover:bg-slate-700/50"><svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 3a1 1 0 011 1v5h5a1 1 0 110 2h-5v5a1 1 0 11-2 0v-5H4a1 1 0 110-2h5V4a1 1 0 011-1z" clip-rule="evenodd"></path></svg><span class="sidebar-text">New Note</span></a>
+                </nav>
+                <div class="mt-auto">
+                    <a href="#" id="close-button" class="flex items-center gap-3 p-2 rounded-lg text-slate-400 hover:bg-red-500/50 hover:text-white"><svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z" clip-rule="evenodd"></path></svg><span class="sidebar-text">Close App</span></a>
+                    <div class="mt-2 text-xs text-slate-500 sidebar-text">GlassNotes</div>
+                    <a href="#" id="toggle-sidebar" class="mt-4 flex items-center justify-center p-2 rounded-lg text-slate-400 hover:bg-slate-700/50" title="Ocultar barra lateral"><svg id="toggle-sidebar-icon" class="w-5 h-5 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 19l-7-7 7-7m8 14l-7-7 7-7"></path></svg></a>
+                </div>
+            </aside>
+            
+            <section id="view-notes" class="view flex-grow p-6 overflow-y-auto"><h1 class="text-2xl font-bold mb-6">Todas las Notas</h1><div id="notes-grid" class="grid grid-cols-2 gap-4"></div></section>
+            
+            <section id="view-collections" class="view hidden flex-grow p-6 h-full overflow-y-auto">
+                <div class="flex justify-between items-center mb-6">
+                    <h1 class="text-2xl font-bold">Mis Colecciones</h1>
+                    <button id="btn-open-create-collection-modal" class="px-4 py-2 bg-purple-600 text-white rounded-lg hover:bg-purple-500 flex items-center gap-2">
+                    <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 3a1 1 0 011 1v5h5a1 1 0 110 2h-5v5a1 1 0 11-2 0v-5H4a1 1 0 110-2h5V4a1 1 0 011-1z" clip-rule="evenodd"></path></svg>
+                    Crear
+                    </button>
+                </div>
+                <div id="collections-grid" class="grid grid-cols-2 lg:grid-cols-3 gap-4"></div>
+            </section>
+
+            <section id="view-single-collection" class="view hidden flex-grow p-6 flex flex-col">
+                <div class="flex items-center justify-between mb-6">
+                    <h1 id="single-collection-title" class="text-2xl font-bold"></h1>
+                    <button id="btn-back-to-collections" class="px-4 py-2 bg-slate-600 rounded-lg hover:bg-slate-500 flex items-center gap-2">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path></svg>
+                        Volver
+                    </button>
+                </div>
+                <div id="single-collection-notes-grid" class="flex-grow overflow-y-auto grid grid-cols-2 gap-4"></div>
+            </section>
+            
+            <section id="view-note-detail" class="view hidden flex-grow p-6 flex flex-col"><div class="flex items-center justify-between mb-4"><h1 id="detail-note-title" class="text-2xl font-bold truncate"></h1><div class="flex gap-2"><button id="btn-edit-note" class="px-3 py-2 bg-blue-600 rounded-lg hover:bg-blue-500">Editar</button><button id="btn-add-to-collection" class="px-3 py-2 bg-purple-600 rounded-lg hover:bg-purple-500">Añadir a...</button><button id="btn-delete-note" class="px-3 py-2 bg-red-600 rounded-lg hover:bg-red-500">Borrar</button></div></div><div id="detail-note-content" class="w-full h-full bg-slate-900/50 rounded-md p-4 whitespace-pre-wrap overflow-y-auto"></div></section>
+            <section id="view-editor" class="view hidden flex-grow p-6 flex flex-col"><div class="flex items-center justify-between mb-4"><h1 class="text-2xl font-bold">Crear / Editar Nota</h1><button id="btn-save-note" class="px-4 py-2 bg-green-600 rounded-lg hover:bg-green-500">Guardar</button></div><input id="note-title" type="text" placeholder="Título..." class="w-full bg-slate-900/50 rounded-md p-3 text-lg font-semibold mb-4 border-transparent focus:outline-none focus:ring-2 focus:ring-blue-500"><textarea id="note-content" placeholder="Escribe algo..." class="w-full flex-grow bg-slate-900/50 rounded-md p-3 border-transparent focus:outline-none focus:ring-2 focus:ring-blue-500 resize-none"></textarea></section>
+        </main>
+    </div>
+
+    <div id="delete-modal" class="hidden absolute inset-0 bg-black/60 backdrop-blur-sm flex items-center justify-center z-50"><div class="bg-slate-800 border border-slate-700 p-6 rounded-lg shadow-xl w-96 text-center"><h2 class="text-xl font-bold mb-4">Confirmar Borrado</h2><p class="text-slate-300 mb-6">¿Estás seguro de que quieres borrar esta nota?</p><div class="flex justify-end gap-4"><button id="cancel-delete" class="px-4 py-2 bg-slate-600 rounded-lg hover:bg-slate-500">Cancelar</button><button id="confirm-delete" class="px-4 py-2 bg-red-600 text-white rounded-lg hover:bg-red-500">Sí, Borrar</button></div></div></div>
+    <div id="collection-modal" class="hidden absolute inset-0 bg-black/60 flex justify-center items-center z-50">
+    <div class="bg-slate-800 p-6 rounded-lg shadow-xl w-96 border border-slate-700">
+        <h2 id="collection-modal-title" class="text-xl font-bold mb-4"></h2>
+
+        <div id="collection-modal-list-wrapper">
+            <div id="collection-list" class="max-h-40 overflow-y-auto mb-4 space-y-1">
+            </div>
+            <div class="border-t border-slate-600 pt-4 mb-4">
+                <p class="text-sm text-slate-400 mb-2">O crear una nueva:</p>
+            </div>
+        </div>
+
+        <div class="flex gap-2">
+            <input type="text" id="new-collection-name" placeholder="Nombre..." class="flex-grow bg-slate-900 border border-slate-600 rounded-md px-3 py-2 focus:outline-none focus:ring-2 focus:ring-purple-500">
+            <button id="create-collection-btn" class="px-4 py-2 bg-purple-600 text-white rounded-lg hover:bg-purple-500">Crear</button>
+        </div>
+
+        <button id="cancel-collection-modal" class="mt-4 w-full py-2 bg-slate-600 hover:bg-slate-500 rounded-lg">Cerrar</button>
+    </div>
+</div>
+    <script src="./src/js/renderer.js"></script>
+</body>
+</html>
